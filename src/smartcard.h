@@ -3,13 +3,8 @@
 #include <memory>
 #include <string>
 #include <vector>
-#ifdef _WIN32
-#define _WINSOCKAPI_
-#include <Windows.h>
-#endif
 #include <winscard.h>
-
-namespace MmtTlv::Acas {
+#include "casProxyClient.h"
 
 class ApduResponse {
 public:
@@ -72,38 +67,49 @@ private:
     uint8_t p2;
 };
 
-class SmartCard {
+class ISmartCard {
 public:
-    void setSmartCardReaderName(const std::string& smartCardReaderName) {
-        this->smartCardReaderName = smartCardReaderName;
-    }
+    virtual ~ISmartCard() = default;
+    virtual bool init() = 0;
+    virtual void connect() = 0;
+    virtual void disconnect() = 0;
+    virtual bool isConnected() const = 0;
+    virtual bool isInited() const = 0;
+    virtual uint32_t transmit(const std::vector<uint8_t>& message, ApduResponse& response) = 0;
+    virtual void setSmartCardReaderName(const std::string& name) = 0;
+    virtual std::string getSmartCardReaderName() const = 0;
 
-    bool init();
-    void connect();
-    void disconnect();
-    uint32_t transmit(const std::vector<uint8_t>& message, ApduResponse& response);
-    bool isConnected() const;
-    void release();
-    void beginTransaction();
-    void endTransaction();
-
+public:
     class Transaction {
     public:
-        explicit Transaction(SmartCard& smartCard)
-            : smartCard(smartCard) {
-            smartCard.beginTransaction();
-        }
-
-        ~Transaction() {
-            smartCard.endTransaction();
-        }
+        explicit Transaction(ISmartCard& sc) : sc(sc) { sc.beginTransaction(); }
+        ~Transaction() { try { sc.endTransaction(); } catch (const std::runtime_error&) {} }
     private:
-        SmartCard& smartCard;
+        ISmartCard& sc;
     };
 
-    [[nodiscard]] Transaction scopedTransaction() {
-        return Transaction{ *this };
-    }
+    [[nodiscard]] Transaction scopedTransaction() { return Transaction{ *this }; }
+
+protected:
+    virtual void beginTransaction() = 0;
+    virtual void endTransaction() = 0;
+};
+
+class LocalSmartCard : public ISmartCard {
+public:
+    ~LocalSmartCard();
+    bool init() override;
+    void connect() override;
+    void disconnect() override;
+    bool isConnected() const override;
+    bool isInited() const override;
+    uint32_t transmit(const std::vector<uint8_t>& message, ApduResponse& response) override;
+    virtual void setSmartCardReaderName(const std::string& name);
+    virtual std::string getSmartCardReaderName() const;
+
+protected:
+    void beginTransaction() override;
+    void endTransaction() override;
 
 private:
     SCARDCONTEXT hContext = 0;
@@ -111,7 +117,31 @@ private:
     DWORD dwActiveProtocol = 0;
     std::string smartCardReaderName;
 
-    friend class Transaction;
 };
 
-}
+class RemoteSmartCard : public ISmartCard {
+public:
+    RemoteSmartCard(std::string casProxyHost, uint16_t casProxyPort);
+    ~RemoteSmartCard();
+    bool init() override;
+    void connect() override;
+    void disconnect() override;
+    bool isConnected() const override;
+    bool isInited() const;
+    uint32_t transmit(const std::vector<uint8_t>& message, ApduResponse& response) override;
+    virtual void setSmartCardReaderName(const std::string& name);
+    virtual std::string getSmartCardReaderName() const;
+
+protected:
+    void beginTransaction() override;
+    void endTransaction() override;
+
+private:
+    SCARDCONTEXT hContext = 0;
+    SCARDHANDLE hCard = 0;
+    DWORD dwActiveProtocol = 0;
+    std::string smartCardReaderName;
+    std::unique_ptr<CasProxyClient> client;
+
+
+};
