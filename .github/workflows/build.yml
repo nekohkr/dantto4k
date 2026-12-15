@@ -18,7 +18,7 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt update
-        sudo apt install -y make g++ libpcsclite-dev pkgconf
+        sudo apt install -y make g++ pkgconf
     - name: Install tsduck
       run: |
         cd thirdparty/tsduck

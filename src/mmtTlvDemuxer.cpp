@@ -40,14 +40,6 @@ void MmtTlvDemuxer::setDemuxerHandler(DemuxerHandler& demuxerHandler) {
     this->demuxerHandler = &demuxerHandler;
 }
 
-void MmtTlvDemuxer::setCasHandler(std::unique_ptr<CasHandler> handler) {
-    casHandler = std::move(handler);
-}
-
-void MmtTlvDemuxer::setAssumeDescrambled(bool value) {
-    assumeDescrambled = value;
-}
-
 DemuxStatus MmtTlvDemuxer::demux(Common::ReadStream& stream) {
     size_t cur = stream.getPos();
 
@@ -144,20 +136,6 @@ DemuxStatus MmtTlvDemuxer::demux(Common::ReadStream& stream) {
             }
             mmtStat->lastPacketSequenceNumber = mmtp.packetSequenceNumber;
             mmtStat->count++;
-        }
-
-        if (mmtp.extensionHeaderScrambling.has_value()) {
-            if (mmtp.extensionHeaderScrambling->encryptionFlag == EncryptionFlag::ODD ||
-                mmtp.extensionHeaderScrambling->encryptionFlag == EncryptionFlag::EVEN) {
-                if (!assumeDescrambled) {
-                    if (!casHandler) {
-                        return DemuxStatus::WattingForEcm;
-                    }
-                    if (!casHandler->decrypt(mmtp)) {
-                        return DemuxStatus::WattingForEcm;
-                    }
-                }
-            }
         }
 
         Common::ReadStream mmtpPayloadStream(mmtp.payload);
@@ -280,9 +258,6 @@ void MmtTlvDemuxer::processMmtTable(Common::ReadStream& stream) {
     switch (tableId) {
     case MmtTableId::Mpt:
         processMmtPackageTable(*static_cast<Mpt*>(table.get()));
-        break;
-    case MmtTableId::Ecm_0:
-        processEcm(*static_cast<Ecm*>(table.get()));
         break;
     }
 
@@ -660,14 +635,6 @@ void MmtTlvDemuxer::processMpuExtendedTimestampDescriptor(const MpuExtendedTimes
     }
 }
 
-void MmtTlvDemuxer::processEcm(const Ecm& ecm) {
-    if (!casHandler) {
-        return;
-    }
-
-    casHandler->onEcm(ecm.ecmData);
-}
-
 void MmtTlvDemuxer::clear() {
     mapAssembler.clear();
     mapFragmentValidator.clear();
@@ -675,10 +642,6 @@ void MmtTlvDemuxer::clear() {
     mapStream.clear();
     mapPacketIdByIdx.clear();
     statistics.clear();
-
-    if (casHandler) {
-        casHandler->clear();
-    }
 }
 
 void MmtTlvDemuxer::printStatistics() const {
