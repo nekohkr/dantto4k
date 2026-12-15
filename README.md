@@ -1,12 +1,12 @@
 # dantto4k
 
 > [!NOTE]
-> dantto4kは復号化機能を提供しません。
+> dantto4k は復号化機能を提供しません。
 
 ## 使用方法
 
 ### dantto4k.exe
-MMTSからMPEG-2 TSへの変換を行います。
+MMTS から MPEG-2 TS への変換を行います。
 ```
 Usage:
   dantto4k [OPTION...] input output ('-' for stdin/stdout)
@@ -18,22 +18,17 @@ Usage:
 ```
 
 ### BonDriver_dantto4k.dll
-リアルタイムでMPEG-2 TSへの変換を行うBonDriverです。
-BonDriver_dantto4k.iniで設定されたBonDriverをロードして、MPEG-2 TSへの変換を行います。
-dantto4kは64bitで配布しており、BonRecTestおよびBonDriver_BDAは64bitである必要があります。
-
-#### Mirakurunでの動作
-PT4Kで動作する場合、チャンネル再生まで15～20秒かかるため、Mirakurunのtimeout(20秒)を超える場合があります。
-Mirakurunのソースコードを修正してtimeoutを30秒以上に変更する必要があります。
-
-https://github.com/Chinachu/Mirakurun/blob/master/src/Mirakurun/Tuner.ts
+リアルタイムで MPEG-2 TS への変換を行う BonDriver です。
+BonDriver_dantto4k.ini で設定された BonDriver をロードして、MPEG-2 TS への変換を行います。
+dantto4k は 64bit で配布しており、BonRecTest および BonDriver_BDA は 64bit である必要があります。
 
 ## ビルド
 ### Windows
-/thirdpartyフォルダにtsduckを準備します。
-下記のURLからtsduckのbinaryをダウンロードすることができます。
+/thirdparty フォルダに tsduck を準備します。
+下記の URL から tsduck の binary をダウンロードすることができます。
 
 - https://github.com/tsduck/tsduck/
+
 ### Ubuntu
 
 ```bash
