@@ -148,7 +148,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="../src/accessControlDescriptor.cpp" />
-    <ClCompile Include="../src/aes.cpp" />
     <ClCompile Include="../src/damt.cpp" />
     <ClCompile Include="../src/dcct.cpp" />
     <ClCompile Include="../src/ddmt.cpp" />
@@ -164,14 +163,12 @@
     <ClCompile Include="../src/mpuApplicationProcessor.cpp" />
     <ClCompile Include="../src/aribTextEncoder.cpp" />
     <ClCompile Include="../src/mpuAudioProcessor.cpp" />
-    <ClCompile Include="../src/acasCard.cpp" />
     <ClCompile Include="../src/adtsConverter.cpp" />
     <ClCompile Include="../src/b24Color.cpp" />
     <ClCompile Include="..\src\additionalAribSubtitleInfo.cpp" />
     <ClCompile Include="..\src\b24SubtitleConverter.cpp" />
     <ClCompile Include="../src/bonTuner.cpp" />
     <ClCompile Include="../src/caMessage.cpp" />
-    <ClCompile Include="../src/casProxyClient.cpp" />
     <ClCompile Include="../src/compressedIPPacket.cpp" />
     <ClCompile Include="../src/config.cpp" />
     <ClCompile Include="../src/contentCopyControlDescriptor.cpp" />
@@ -179,7 +176,6 @@
     <ClCompile Include="../src/dataUnit.cpp" />
     <ClCompile Include="../src/dllmain.cpp" />
     <ClCompile Include="../src/ecm.cpp" />
-    <ClCompile Include="../src/acasHandler.cpp" />
     <ClCompile Include="../src/eventPackageDescriptor.cpp" />
     <ClCompile Include="../src/extensionHeaderScrambling.cpp" />
     <ClCompile Include="../src/ipv6.cpp" />
@@ -244,7 +240,6 @@
     <ClCompile Include="../src/signalingMessage.cpp" />
     <ClCompile Include="../src/stream.cpp" />
     <ClCompile Include="../src/tlv.cpp" />
-    <ClCompile Include="../src/smartCard.cpp" />
     <ClCompile Include="../src/tlvDescriptors.cpp" />
     <ClCompile Include="../src/transmissionControlSignal.cpp" />
     <ClCompile Include="../src/mpuSubtitleProcessor.cpp" />
@@ -258,7 +253,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="../src/accessControlDescriptor.h" />
-    <ClInclude Include="../src/aes.h" />
     <ClInclude Include="../src/damt.h" />
     <ClInclude Include="../src/dcct.h" />
     <ClInclude Include="../src/ddmt.h" />
@@ -274,7 +268,6 @@
     <ClInclude Include="../src/mpuApplicationProcessor.h" />
     <ClInclude Include="../src/aribTextEncoder.h" />
     <ClInclude Include="../src/mpuAudioProcessor.h" />
-    <ClInclude Include="../src/acasCard.h" />
     <ClInclude Include="../src/adtsConverter.h" />
     <ClInclude Include="../src/b24Color.h" />
     <ClInclude Include="../src/b24ControlSet.h" />
@@ -283,9 +276,6 @@
     <ClInclude Include="../src/bonDriverContext.h" />
     <ClInclude Include="../src/bonTuner.h" />
     <ClInclude Include="../src/caMessage.h" />
-    <ClInclude Include="../src/casHandler.h" />
-    <ClInclude Include="../src/casProxy.h" />
-    <ClInclude Include="../src/casProxyClient.h" />
     <ClInclude Include="../src/compressedIPPacket.h" />
     <ClInclude Include="../src/config.h" />
     <ClInclude Include="../src/contentCopyControlDescriptor.h" />
@@ -293,7 +283,6 @@
     <ClInclude Include="../src/dataUnit.h" />
     <ClInclude Include="../src/descriptorConverter.h" />
     <ClInclude Include="../src/ecm.h" />
-    <ClInclude Include="../src/acasHandler.h" />
     <ClInclude Include="../src/eventPackageDescriptor.h" />
     <ClInclude Include="../src/extensionHeaderScrambling.h" />
     <ClInclude Include="../src/demuxerHandler.h" />
@@ -361,7 +350,6 @@
     <ClInclude Include="../src/remoteControlKeyDescriptor.h" />
     <ClInclude Include="../src/serviceListDescriptor.h" />
     <ClInclude Include="../src/signalingMessage.h" />
-    <ClInclude Include="../src/smartCard.h" />
     <ClInclude Include="../src/stream.h" />
     <ClInclude Include="../src/mmtTableBase.h" />
     <ClInclude Include="../src/swap.h" />
@@ -375,11 +363,9 @@
     <ClInclude Include="../src/IBonDriver2.h" />
     <ClInclude Include="../src/mmtDescriptorBase.h" />
     <ClInclude Include="../src/mmtTlvDemuxer.h" />
-    <ClInclude Include="../src/aesCtrCipher.h" />
     <ClInclude Include="../src/aribCharsetTables.h" />
     <ClInclude Include="../src/aribCharsetEncoder.h" />
     <ClInclude Include="../src/progressReporter.h" />
-    <ClInclude Include="../src/sha256.h" />
     <ClInclude Include="..\src\ttml\ast.h" />
     <ClInclude Include="..\src\ttml\b24_converter.h" />
     <ClInclude Include="..\src\ttml\parser.h" />
