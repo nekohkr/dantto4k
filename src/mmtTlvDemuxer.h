@@ -13,7 +13,6 @@
 #include "compressedIPPacket.h"
 #include "mpuProcessorBase.h"
 #include "mmtTlvStatistics.h"
-#include "casHandler.h"
 #include "dataUnit.h"
 #include "fragmentAssembler.h"
 
@@ -38,15 +37,12 @@ enum class DemuxStatus {
 	Ok = 0x0000,
 	NotEnoughBuffer = 0x1000,
 	NotValidTlv = 0x1001,
-	WattingForEcm = 0x1002,
 	Error = 0x2000,
 };
 
 class MmtTlvDemuxer {
 public:
 	void setDemuxerHandler(DemuxerHandler& demuxerHandler);
-	void setCasHandler(std::unique_ptr<CasHandler> handler);
-	void setAssumeDescrambled(bool value);
 	DemuxStatus demux(Common::ReadStream& stream);
 	void clear();
 	void printStatistics() const;
@@ -68,7 +64,6 @@ private:
 	void processMmtPackageTable(const Mpt& mpt);
 	void processMpuTimestampDescriptor(const MpuTimestampDescriptor& descriptor, MmtStream& mmtStream);
 	void processMpuExtendedTimestampDescriptor(const MpuExtendedTimestampDescriptor& descriptor, MmtStream& mmtStream);
-	void processEcm(const Ecm& ecm);
 
 public:
 	MmtStream* getStream(uint16_t packetId);
@@ -88,9 +83,7 @@ private:
 	Mpu mpu;
 	DataUnit dataUnit;
 	std::map<uint16_t, std::vector<uint8_t>> mfuData;
-	std::unique_ptr<CasHandler> casHandler;
 	DemuxerHandler* demuxerHandler = nullptr;
-	bool assumeDescrambled = false;
 	MmtTlvStatistics statistics;
 
 };

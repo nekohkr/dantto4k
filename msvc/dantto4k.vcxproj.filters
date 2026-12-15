@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="../src/acasCard.cpp">
-      <Filter>dantto4k\cas</Filter>
-    </ClCompile>
     <ClCompile Include="../src/bonTuner.cpp">
       <Filter>dantto4k\bondriver</Filter>
     </ClCompile>
@@ -39,9 +36,6 @@
     </ClCompile>
     <ClCompile Include="../src/mhShortEventDescriptor.cpp">
       <Filter>mmttlv\mmt\descriptors</Filter>
-    </ClCompile>
-    <ClCompile Include="../src/smartCard.cpp">
-      <Filter>dantto4k\cas</Filter>
     </ClCompile>
     <ClCompile Include="../src/videoComponentDescriptor.cpp">
       <Filter>mmttlv\mmt\descriptors</Filter>
@@ -256,15 +250,6 @@
     <ClCompile Include="../src/dllmain.cpp">
       <Filter>dantto4k</Filter>
     </ClCompile>
-    <ClCompile Include="../src/casProxyClient.cpp">
-      <Filter>dantto4k\cas</Filter>
-    </ClCompile>
-    <ClCompile Include="../src/acasHandler.cpp">
-      <Filter>dantto4k\cas</Filter>
-    </ClCompile>
-    <ClCompile Include="../src/aes.cpp">
-      <Filter>dantto4k\cas</Filter>
-    </ClCompile>
     <ClCompile Include="../src/mhTransportProtocolDescriptor.cpp">
       <Filter>mmttlv\mmt\descriptors</Filter>
     </ClCompile>
@@ -366,9 +351,6 @@
     <ClInclude Include="../src/mmtTableBase.h">
       <Filter>mmttlv\mmt\tables</Filter>
     </ClInclude>
-    <ClInclude Include="../src/smartCard.h">
-      <Filter>dantto4k\cas</Filter>
-    </ClInclude>
     <ClInclude Include="../src/videoComponentDescriptor.h">
       <Filter>mmttlv\mmt\descriptors</Filter>
     </ClInclude>
@@ -452,9 +434,6 @@
     </ClInclude>
     <ClInclude Include="../src/mmtDescriptorBase.h">
       <Filter>mmttlv\mmt\descriptors</Filter>
-    </ClInclude>
-    <ClInclude Include="../src/acasCard.h">
-      <Filter>dantto4k\cas</Filter>
     </ClInclude>
     <ClInclude Include="../src/remuxerHandler.h">
       <Filter>dantto4k</Filter>
@@ -621,29 +600,8 @@
     <ClInclude Include="../src/b24ControlSet.h">
       <Filter>dantto4k\subtitle</Filter>
     </ClInclude>
-    <ClInclude Include="../src/casProxyClient.h">
-      <Filter>dantto4k\cas</Filter>
-    </ClInclude>
-    <ClInclude Include="../src/casProxy.h">
-      <Filter>dantto4k\cas</Filter>
-    </ClInclude>
-    <ClInclude Include="../src/casHandler.h">
-      <Filter>mmttlv</Filter>
-    </ClInclude>
-    <ClInclude Include="../src/acasHandler.h">
-      <Filter>dantto4k\cas</Filter>
-    </ClInclude>
     <ClInclude Include="../src/bonDriverContext.h">
       <Filter>dantto4k\bondriver</Filter>
-    </ClInclude>
-    <ClInclude Include="../src/aesCtrCipher.h">
-      <Filter>dantto4k\cas</Filter>
-    </ClInclude>
-    <ClInclude Include="../src/sha256.h">
-      <Filter>dantto4k\cas</Filter>
-    </ClInclude>
-    <ClInclude Include="../src/aes.h">
-      <Filter>dantto4k\cas</Filter>
     </ClInclude>
     <ClInclude Include="../src/mhTransportProtocolDescriptor.h">
       <Filter>mmttlv\mmt\descriptors</Filter>
@@ -772,9 +730,6 @@
     </Filter>
     <Filter Include="mmttlv\mmt\mpu">
       <UniqueIdentifier>{39e74407-f57e-47e0-97fc-4c84f854aa1e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="dantto4k\cas">
-      <UniqueIdentifier>{5dccb4d7-560f-4244-9d84-334de3cf19f2}</UniqueIdentifier>
     </Filter>
     <Filter Include="dantto4k\ttml">
       <UniqueIdentifier>{84aaa3a8-9e4a-4085-9dc5-db67d16195cc}</UniqueIdentifier>
